@@ -1,5 +1,20 @@
 ## Avertissement
-Pour le moment ce document se présente surtout comme un ensemble de notes probablement assez disparates qui ont pour objet de fixer mes idées sur la définition du logiciel. La cible de ce document lorsque les étapes d'explorations seront terminées est bien de fournir une spécification des outils développés. Cependant, si vous constaté un incohérence, un imprécision ou une erreur concernant le métier n'hésitez pas à le signaler.
+Pour le moment ce document se présente surtout comme un ensemble de notes probablement assez disparates qui ont pour objet de fixer mes idées sur la définition du logiciel. La cible de ce document lorsque les étapes d'explorations seront terminées est bien de fournir une spécification des outils développés. Cependant, si vous constaté un incohérence, un imprécision ou une erreur concernant le métier n'hésitez pas à le signaler par un ticket dans l'onglet "issues".
 
 ## Gestion des escales (stopover)
-Une escale concerne un unique navire (vessel) dans un unique port (port)
+### Qu'est-ce qu'une escale?
+* Une escale concerne un unique navire (vessel) dans un unique port (port) et est associée à un identifiant unique (callShipId).
+* L'escale est prévisionnelle et peut être annulée tant que le navire n'est pas entré dans le port.
+* Lorsque le navire entre dans le port l'escale est "en cours" et il n'est plus possible de l'annuler.
+* L'escale se terminera lorsque le navire quittera le port.
+* Un navire entre dans le port le plus souvent en arrivant de la mer et en passant la digue du port. Il peut cependant sortir d'un chantier naval ou d'un abri d'hivernage
+* Un navire quitte le port le plus souvent en reprenant la mer, mais aussi en rejoignant un abri d'hivernage, une cale sèche pour maintenance ou en étant détruit.
+* Si le navire ou le port change avant la concrétisation de l'escale celle-ci est annulée et une nouvelle doit être créée à sa place.
+
+### Les états d'une escale
+* prévisionnelle: le consignataire a indiqué au port qu'il souhaite faire escale à une date donnée. Les détails de l'escale peuvent être modifiés pendant la négociation avec les services portuaires et la capitainerie.
+
+L'état prévisionnelle est décomposé en sous état correspondant à des étapes de la négociation des ressources portuaires avec les acteurs du port:
+** information
+** confirmée
+** validée pour mouvement
