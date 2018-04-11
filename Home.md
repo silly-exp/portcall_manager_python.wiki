@@ -33,8 +33,57 @@ L'état prévisionnelle est décomposé en sous état correspondant à des étap
 * le manutentionnaire
 * ...
 
-### les fonctions de l'application
+## Gestion des utilisateurs
+* Chaque utilisateur doit s'authentifier pour accéder aux fonctions non publiques.
+* Les utilisateurs peuvent accéder à tous les ports mais ont des rôles et donc des droits différents dans chaque port.
+* La capitainerie est responsable d'affecter les rôles aux utilisateurs dans les ports qu'elle gère.
+* Si un utilisateur n'a pas de rôle défini dans un port il accède seulement aux fonctionalités publiques.
+* La définition des droits est définie dans l'application
+* L'authentification peut utiliser une base interne (par défaut) ou être délégué à un service externe (CAS).
+* Dans la mesure du possible il faut que le mot de passe d'un utilisateur ne dépendent pas du port avec lequel il travaille.
 
+## Gestion des langues
+* L'application est en anglais pas défaut mais doit pouvoir être traduite dans une langue quelconque.
+
+### les fonctions de l'application
+**Note:**
+Pour ne pas limiter l'utilisation de l'application par des systèmes tier et favoriser la testabilité, toutes les fonctionnalités doivent être développée indépendamment de la façon dont les données en entrées sont acquises et de la façon dont les données en sortie seront restituées.
+
+le consignataire déclare une escale future
+	il choisi un port
+	il sélectionne un navire dans le référentiel
+		si le navire ne s'y trouve pas il peut l'y ajouter
+	il indique une date/heure d'entrée et de sortie prévue
+	il indique le quai souhaité
+	un contact pour la négociation
+		Les services intervenant dans la négociation sont notifiés
+
+**Note:** On est ici dans une version simpliée pour permettre une implantation rapide mais il faudra compléter par la suite.
+**Question:** Si le consignataire indique un quai ne devrait-il pas aussi préciser les déhalages prévu et leur quai (position)?
+
+Le consignataire modifie sa demande à tout moment tant que l'escale est dans un des statuts prévisionnelle.
+Si un modification de la demande est faite par le consignataire le statut est réinitialisé à information.
+
+La capitainerie est informée de la demande et donne son avis
+	elle peut refuser l'escale en annulant la demande
+		un commentaire d'annulation est requis.
+		le consignataire est notifié
+	Elle peut valider la demande
+		elle indique le quai (la position) et la date/heure définitifs
+
+La vigie constate chaque mouvement note la date/heure de départ d'arrivée.
+	pour la position "mer" (arrivée et départ du port) la date de départ ou d'arrivé est noté au passage de la digne ou équivalent.
+	pour les quais: arrivée = accostage, départ = largage des amares
+	pour rade ... etc.
+
+* Les notifications déclenchées lors de la création ou de la modification d'une escale doivent indiquer les modifications effectuées
+* Toutes les modifications de l'escale sont notée dans un historique indiquant la date, l'auteur et la modification.
+**Question:** Cet historique porte-t-il sur l'escale ou le mouvement?
+**Question:** Le consignataire en entrée peut être différent du consignataire en sortie (en fait on peut avoir un nombre de changement de consignataire quelconque entre l'entrée et la sortie). Comment gérer cette situation? Comment restreindre
+
+tout le monde peut consulter le plan d'occupation des quais.
+Liste des escales
+Liste des mouvements
 
 
 
