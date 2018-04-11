@@ -15,6 +15,6 @@ Pour le moment ce document se présente surtout comme un ensemble de notes proba
 * prévisionnelle: le consignataire a indiqué au port qu'il souhaite faire escale à une date donnée. Les détails de l'escale peuvent être modifiés pendant la négociation avec les services portuaires et la capitainerie.
 
 L'état prévisionnelle est décomposé en sous état correspondant à des étapes de la négociation des ressources portuaires avec les acteurs du port:
-** information
-** confirmée
-** validée pour mouvement
+  * information
+  * confirmée
+  * validée pour mouvement
