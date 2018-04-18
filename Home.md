@@ -85,5 +85,9 @@ tout le monde peut consulter le plan d'occupation des quais.
 Liste des escales
 Liste des mouvements
 
+**Remarques:**
+* Les quais (ou positions) peuvent être occupés par toutes sorte de navire de services.
+* Est-il réellement pertinent de considérer la cale sèche comme une sortie du port?
+
 
 
