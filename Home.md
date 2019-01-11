@@ -19,10 +19,18 @@ Pour le moment ce document se présente surtout comme un ensemble de notes proba
 * terminée: à partir de la sortie du port
 * consolidée: les informations de cette escale sont archivées par la capitainerie et il n'est définitivement plus possible de la modifier.
 
-L'état prévisionnelle est décomposé en sous état correspondant à des étapes de la négociation des ressources portuaires avec les acteurs du port:
-* information
-* confirmée
-* validée pour mouvement
+L'état est prévisionnelle tant que le navire n'a pas franchi l'entrée du port. Dans ce cas elle peut toujours être annulée. L'entrée dans le port est un état du mouvement d'entrée.
+
+Les mouvements peuvent avoir les états suivant:
+* prévisionnel
+** information
+** confirmée
+** validé pour mouvement
+* en cours
+(dans le cas du mouvement d'entrée les sous états sont les suivants:)
+** sur rade
+** entrée port
+* terminé
 
 ### Les acteurs intervenant dans la négociation de l'escale.
 * le consignataire
