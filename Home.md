@@ -23,13 +23,13 @@ L'état est prévisionnelle tant que le navire n'a pas franchi l'entrée du port
 
 Les mouvements peuvent avoir les états suivant:
 * prévisionnel
-** information
-** confirmée
-** validé pour mouvement
+  * information
+  * confirmée
+  * validé pour mouvement
 * en cours
 (dans le cas du mouvement d'entrée les sous états sont les suivants:)
-** sur rade
-** entrée port
+  * sur rade
+  * entrée port
 * terminé
 
 ### Les acteurs intervenant dans la négociation de l'escale.
