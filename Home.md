@@ -1,9 +1,9 @@
 ## Avertissement
 Pour le moment ce document se présente surtout comme un ensemble de notes probablement assez disparates qui ont pour objet de fixer mes idées sur la définition du logiciel. La cible de ce document lorsque les étapes d'explorations seront terminées est bien de fournir une spécification des outils développés. Cependant, si vous constaté un incohérence, un imprécision ou une erreur concernant le métier n'hésitez pas à le signaler par un ticket dans l'onglet "issues".
 
-## Gestion des escales (stopover)
+## Gestion des escales (port call)
 ### Qu'est-ce qu'une escale?
-* Une escale concerne un unique navire (vessel) dans un unique port (port) et est associée à un identifiant unique (callShipId).
+* Une escale concerne un unique navire (ship/vessel) dans un unique port (port) et est associée à un identifiant unique (callShipId).
 * L'escale est prévisionnelle et peut être annulée tant que le navire n'est pas entré dans le port.
 * Lorsque le navire entre dans le port l'escale est "en cours" et il n'est plus possible de l'annuler.
 * L'escale se terminera lorsque le navire quittera le port.
